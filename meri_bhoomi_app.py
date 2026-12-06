@@ -27,13 +27,11 @@ st.markdown(f"""
 header[data-testid="stHeader"] {{ background: transparent !important; }}
 #MainMenu, footer {{ visibility: hidden; }}
 
-/* असली खेत (Real Farm) थीम बैकग्राउंड */
 .stApp {{
     background: linear-gradient(165deg, #0f2916 0%, #193d22 45%, #233018 100%);
     color: #f4f7f2;
 }}
 
-/* हीरो और प्रोफाइल कार्ड */
 .farm-card {{
     background: rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(14px);
@@ -225,3 +223,5 @@ with tab1:
 
 # --- टैब 2: सटीक खाद और मुनाफा चार्ट ---
 with tab2:
+    st.subheader(f"🧪 {land_acres} एकड़ के लिए खाद और मुनाफा")
+    total_urea = matched_row["urea"] * land_acres

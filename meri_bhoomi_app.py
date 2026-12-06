@@ -1,3 +1,9 @@
+st.set_page_config(
+    page_title="MERI BHOOMI",
+    page_icon="https://githubusercontent.com",
+    layout="centered",
+    initial_sidebar_state="collapsed"
+)
 import pandas as pd
 import streamlit as st
 from sklearn.ensemble import RandomForestClassifier

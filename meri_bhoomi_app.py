@@ -1,19 +1,13 @@
-st.set_page_config(
-    page_title="MERI BHOOMI",
-    page_icon="https://githubusercontent.com",
-    layout="centered",
-    initial_sidebar_state="collapsed"
-)
 import pandas as pd
 import streamlit as st
 from sklearn.ensemble import RandomForestClassifier
 
 # 1. पेज और मोबाइल PWA सेटअप (कस्टम खेत लोगो आइकन के साथ)
-FARM_ICON_URI = "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23fef08a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23sky)'/%3E%3Ccircle cx='50' cy='42' r='18' fill='%23ffffff' opacity='0.9'/%3E%3Cpath d='M0 62 Q28 48 55 62 T100 58 L100 100 L0 100 Z' fill='%2316a34a'/%3E%3Cpath d='M0 74 Q35 60 70 75 T100 70 L100 100 L0 100 Z' fill='%2314532d'/%3E%3Cpath d='M50 38 L50 85 M50 52 L38 42 M50 62 L62 52 M50 70 L38 60' stroke='%23fde047' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
+FARM_ICON_URL = "https://githubusercontent.com"
 
 st.set_page_config(
     page_title="MERI BHOOMI | स्मार्ट खेती साथी",
-    page_icon=FARM_ICON_URI,
+    page_icon=FARM_ICON_URL,
     layout="centered",
     initial_sidebar_state="collapsed"
 )

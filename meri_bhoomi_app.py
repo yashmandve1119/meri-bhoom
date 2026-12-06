@@ -2,12 +2,12 @@ import pandas as pd
 import streamlit as st
 from sklearn.ensemble import RandomForestClassifier
 
-# 1. पेज और मोबाइल PWA सेटअप (कस्टम खेत लोगो आइकन के साथ)
+# 1. पेज और मोबाइल PWA सेटअप
 FARM_ICON_URL = "https://githubusercontent.com"
 
 st.set_page_config(
     page_title="MERI BHOOMI | स्मार्ट खेती साथी",
-    page_icon=FARM_ICON_URL,
+    page_icon="🌾",
     layout="centered",
     initial_sidebar_state="collapsed"
 )
@@ -17,8 +17,8 @@ st.markdown(f"""
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#14361d">
-<link rel="icon" type="image/svg+xml" href="{FARM_ICON_URI}">
-<link rel="apple-touch-icon" href="{FARM_ICON_URI}">
+<link rel="icon" type="image/svg+xml" href="{FARM_ICON_URL}">
+<link rel="apple-touch-icon" href="{FARM_ICON_URL}">
 
 <style>
 @import url('https://googleapis.com');
@@ -191,7 +191,7 @@ if sowing_days % 30 == 0 or sowing_days >= 30:
     </div>
     """, unsafe_allow_html=True)
 
-# 4. ऑटोमैटिक जमीन और पानी आधारित AI सुझाव (तुरंत गणना)
+# 4. ऑटोमैटिक जमीन और पानी आधारित AI सुझाव
 query_df = pd.get_dummies(pd.DataFrame([{"soil": soil_type, "water": water_level}])).reindex(columns=X_encoded.columns, fill_value=0)
 predicted_crop = rf_model.predict(query_df)[0]
 matched_row = crop_data[(crop_data["soil"] == soil_type) & (crop_data["water"] == water_level)].iloc[0]
@@ -225,3 +225,20 @@ with tab1:
 with tab2:
     st.subheader(f"🧪 {land_acres} एकड़ के लिए खाद और मुनाफा")
     total_urea = matched_row["urea"] * land_acres
+    total_dap = matched_row["dap"] * land_acres
+    urea_bags = round(total_urea / 45, 1)
+    dap_bags = round(total_dap / 50, 1)
+
+    c1, c2 = st.columns(2)
+    c1.metric("यूरिया (Urea)", f"{total_urea:.0f} किलो", f"{urea_bags} बोरी")
+    c2.metric("डी.ए.पी (DAP)", f"{total_dap:.0f} किलो", f"{dap_bags} बोरी")
+
+    st.divider()
+    st.subheader("💰 लागत बनाम शुद्ध मुनाफा अनुमान")
+    est_cost = int(14000 * land_acres)
+    est_profit = int(matched_row["profit"] * land_acres)
+
+    chart_df = pd.DataFrame({
+        "मद (Category)": ["कुल अनुमानित लागत (₹)", "शुद्ध संभावित मुनाफा (₹)"],
+        "राशि (₹)": [est_cost, est_profit]
+    }).set_index("मद (Category)")
